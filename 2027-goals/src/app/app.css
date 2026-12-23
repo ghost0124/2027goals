@@ -1,7 +1,7 @@
 .app-container {
   box-sizing: border-box;
   width: 100%;
-  max-width: 880px;
+  max-width: 590px;
   padding: 24px;
   margin: 0 auto;
 }
@@ -11,7 +11,6 @@
   grid-template-columns: minmax(0, 1fr);
   gap: 12px;
   margin-bottom: 18px;
-  max-width: 480px;
 }
 
 .add-group {
