@@ -1,0 +1,46 @@
+<main class="main">
+  <div class="app-container">
+    <div class="add-controls">
+      <details class="add-group">
+        <summary>Add user</summary>
+        <app-duplicate-check-input type="user" label="Username" placeholder="Enter username..." (valueSubmitted)="addUser($event)" />
+        @if (userPending()) {
+          <p class="feedback pending" role="status">{{ userPending() }}</p>
+        }
+        @if (userError()) {
+          <p class="feedback error" role="alert">{{ userError() }}</p>
+        }
+        @if (userSuccess()) {
+          <p class="feedback success" role="status">{{ userSuccess() }}</p>
+        }
+      </details>
+
+      <details class="add-group">
+        <summary>Add goal</summary>
+        <app-duplicate-check-input
+          type="goal"
+          [userId]="currentConfiguration()?.recipientId ?? null"
+          label="Goal"
+          placeholder="Enter goal..."
+          (valueSubmitted)="addGoal($event)" />
+        @if (goalPending()) {
+          <p class="feedback pending" role="status">{{ goalPending() }}</p>
+        }
+        @if (goalError()) {
+          <p class="feedback error" role="alert">{{ goalError() }}</p>
+        }
+        @if (goalSuccess()) {
+          <p class="feedback success" role="status">{{ goalSuccess() }}</p>
+        }
+      </details>
+    </div>
+
+    <app-input-configuration
+      [goals]="goals()"
+      [addedUser]="addedUser()"
+      (configurationChange)="onConfigurationChange($event)"
+      (goalDeleted)="removeGoal($event)"
+      (goalUpdated)="updateGoal($event)">
+    </app-input-configuration>
+  </div>
+</main>

@@ -1,0 +1,95 @@
+.app-container {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 880px;
+  padding: 24px;
+  margin: 0 auto;
+}
+
+.add-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.add-group {
+  min-width: 0;
+  align-self: start;
+  border-bottom: 1px solid #d8e1e2;
+}
+
+.add-group summary {
+  display: flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 4px;
+  color: #364c50;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+}
+
+.add-group summary::-webkit-details-marker {
+  display: none;
+}
+
+.add-group summary::after {
+  content: '+';
+  display: grid;
+  width: 26px;
+  height: 26px;
+  place-items: center;
+  border: 1px solid #cad8da;
+  border-radius: 50%;
+  color: #245c9b;
+  font-size: 19px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.add-group[open] summary::after {
+  content: '\2212';
+}
+
+.add-group > app-duplicate-check-input {
+  display: block;
+  margin: 0 0 9px;
+}
+
+.add-group:focus-within summary {
+  color: #245c9b;
+}
+
+.feedback {
+  margin: 7px 2px 0;
+  font-size: 13px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.feedback.pending {
+  color: #526875;
+}
+
+.feedback.error {
+  color: #a33c35;
+}
+
+.feedback.success {
+  color: #28724e;
+}
+
+@media (max-width: 620px) {
+  .app-container {
+    padding: 16px;
+  }
+
+  .add-controls {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+}

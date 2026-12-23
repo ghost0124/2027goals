@@ -1,0 +1,106 @@
+:host {
+	display: block;
+	min-width: 0;
+}
+
+.input-container {
+	display: grid;
+	gap: 9px;
+	min-width: 0;
+	padding: 13px;
+	border: 1px solid #d4e0e1;
+	border-radius: 7px;
+	background: #f8fbfa;
+	color: #263638;
+	font-family: 'Inter', sans-serif;
+}
+
+.input-container.goal-input {
+	border-color: #cbd9e7;
+	background: #f7f9fc;
+}
+
+label {
+	color: #364c50;
+	font-size: 13px;
+	font-weight: 700;
+}
+
+form {
+	display: flex;
+	gap: 8px;
+	min-width: 0;
+}
+
+input {
+	box-sizing: border-box;
+	flex: 1 1 auto;
+	width: 0;
+	min-width: 0;
+	height: 40px;
+	padding: 0 11px;
+	border: 1px solid #c8d5d7;
+	border-radius: 5px;
+	background: #fff;
+	color: #263638;
+	font: inherit;
+	font-size: 14px;
+}
+
+input::placeholder {
+	color: #849397;
+}
+
+input:focus {
+	border-color: #245c9b;
+	outline: 3px solid rgba(36, 92, 155, 0.16);
+}
+
+input.invalid {
+	border-color: #a33c35;
+}
+
+button {
+	flex: 0 0 auto;
+	min-width: 82px;
+	height: 40px;
+	padding: 0 13px;
+	border: 0;
+	border-radius: 5px;
+	background: #245c9b;
+	color: #fff;
+	font: inherit;
+	font-size: 13px;
+	font-weight: 700;
+	cursor: pointer;
+	transition: background 150ms ease, transform 150ms ease;
+}
+
+button:hover:not(:disabled) {
+	background: #194a80;
+}
+
+button:active:not(:disabled) {
+	transform: translateY(1px);
+}
+
+button:focus-visible {
+	outline: 3px solid rgba(36, 92, 155, 0.28);
+	outline-offset: 2px;
+}
+
+button:disabled {
+	cursor: not-allowed;
+	opacity: 0.55;
+}
+
+.error {
+	margin: 0;
+	color: #a33c35;
+	font-size: 12px;
+}
+
+small {
+	color: #526875;
+	font-size: 12px;
+}

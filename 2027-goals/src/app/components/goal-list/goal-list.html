@@ -1,0 +1,79 @@
+<div class="goal-container">
+
+  <div class="header">
+    <div>
+      <span class="eyebrow">YOUR PERSONAL JOURNEY</span>
+      <h1>2027 Goals<span>.</span></h1>
+      <p>Small steps. Big achievements.</p>
+    </div>
+
+    <div class="progress">
+      <strong>
+        {{ goals.filter(g => g.completed).length }}/{{ goals.length }}
+      </strong>
+      <span>COMPLETED</span>
+    </div>
+  </div>
+
+  <div class="goal-grid">
+
+    <div
+      *ngFor="let goal of goals"
+      class="goal-card"
+      [class.completed]="goal.completed"
+      [class.updating]="updatingId() === goal.id"
+      [attr.aria-busy]="updatingId() === goal.id"
+      (click)="toggleGoal(goal)"
+    >
+
+      <button
+        type="button"
+        class="delete-button"
+        [attr.aria-label]="'Delete ' + goal.goal"
+        title="Delete goal"
+        (click)="openDeleteConfirmation(goal, $event)">
+        <span aria-hidden="true">&times;</span>
+      </button>
+
+      <div class="card-content">
+        <h2>{{ goal.goal }}</h2>
+
+        <div class="card-footer">
+          <span
+            class="goal-status"
+            [class.status-progress]="!goal.completed"
+            [class.status-completed]="goal.completed">
+            {{ goal.completed ? 'COMPLETED' : 'IN PROGRESS' }}
+          </span>
+
+          <span class="check">
+            {{ goal.completed ? '✓' : '↗' }}
+          </span>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  @if (updateError()) {
+    <p class="delete-error" role="alert">{{ updateError() }}</p>
+  }
+
+  <p class="hint">Click a card to mark it complete.</p>
+
+  <dialog #deleteDialog class="delete-dialog" aria-labelledby="delete-dialog-title">
+    <h2 id="delete-dialog-title">Delete this goal?</h2>
+    <p>{{ pendingDelete()?.goal }}</p>
+    <p class="delete-error" role="alert" *ngIf="deleteError()">{{ deleteError() }}</p>
+    <div class="delete-actions">
+      <button type="button" (click)="cancelDelete()" [disabled]="!!deletingId()">
+        No
+      </button>
+      <button type="button" class="confirm-delete" (click)="confirmDelete()" [disabled]="!!deletingId()">
+        {{ deletingId() ? 'Deleting...' : 'Yes, delete' }}
+      </button>
+    </div>
+  </dialog>
+
+</div>

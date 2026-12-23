@@ -1,0 +1,34 @@
+<div class="input-container" [class.goal-input]="type === 'goal'">
+
+  <label [for]="type + '-input'">{{ label }}</label>
+
+  <form (submit)="$event.preventDefault(); submitValue()">
+
+    <input
+      [id]="type + '-input'"
+      [formControl]="itemControl"
+      [placeholder]="placeholder"
+      [class.invalid]="isDuplicate"
+      (focus)="loadExistingItems()"
+    />
+
+    @if (isDuplicate) {
+      <p class="error">
+        This {{ type }} already exists!
+      </p>
+    }
+
+    <button
+      type="submit"
+      [disabled]="itemControl.invalid || loading || (type === 'goal' && !userId)"
+    >
+      Add {{ type }}
+    </button>
+
+  </form>
+
+  @if (loading) {
+    <small role="status">Checking {{ type }}s...</small>
+  }
+
+</div>

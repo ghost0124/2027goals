@@ -1,0 +1,22 @@
+
+<div class="configuration-container">
+
+  <div class="mode-switch">
+    @for (user of users(); track user.id) {
+      <button
+        type="button"
+        [class.active]="selectedUser()?.id === user.id"
+        (click)="switchUser(user)">
+        {{ user.username }}
+      </button>
+    }
+  </div>
+
+  <section class="config-section">
+    <app-goal-list
+      [goals]="selectedGoals"
+      (goalDeleted)="forwardGoalDeleted($event)"
+      (goalUpdated)="forwardGoalUpdated($event)">
+    </app-goal-list>
+  </section>
+</div>
