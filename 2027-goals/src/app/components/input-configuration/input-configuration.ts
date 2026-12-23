@@ -1,5 +1,5 @@
 
-import { Component, EventEmitter, inject, Input, OnChanges, OnInit, Output, SimpleChanges, signal } from '@angular/core';
+import { Component, EventEmitter, inject, Input, OnInit, Output, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DatabaseService } from '../../../DB/database.service';
 import { GoalList } from '../goal-list/goal-list';
@@ -24,12 +24,11 @@ export interface InputConfiguration {
   styleUrls: ['input-configuration.css']
 })
 
-export class InputConfigurationComponent implements OnInit, OnChanges {
+export class InputConfigurationComponent implements OnInit {
 
   private db = inject(DatabaseService);
 
   @Input() goals: Goal[] = [];
-  @Input() addedUser: ConfigurableUser | null = null;
 
   @Output() configurationChange =
     new EventEmitter<InputConfiguration>();
@@ -41,17 +40,6 @@ export class InputConfigurationComponent implements OnInit, OnChanges {
   sourceUserIds = signal<string[]>([]);
   loading = signal(false);
   loadError = signal('');
-
-  ngOnChanges(changes: SimpleChanges): void {
-    const addedUser = changes['addedUser']?.currentValue as ConfigurableUser | null;
-    if (!addedUser || !addedUser.id || !addedUser.username) {
-      return;
-    }
-
-    this.users.update(users => users.some(user => user.id === addedUser.id)
-      ? users
-      : [...users, addedUser]);
-  }
 
   get selectedGoals(): Goal[] {
     const selectedUser = this.selectedUser();

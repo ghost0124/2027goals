@@ -1,6 +1,5 @@
 import { Component, inject, signal } from '@angular/core';
 import {
-  ConfigurableUser,
   InputConfigurationComponent,
   InputConfiguration
 } from './components/input-configuration/input-configuration';
@@ -18,7 +17,6 @@ export class App {
   protected readonly title = signal('2027-goals');
 
   currentConfiguration = signal<InputConfiguration | null>(null);
-  addedUser = signal<ConfigurableUser | null>(null);
 
   onConfigurationChange(config: InputConfiguration): void {
     this.currentConfiguration.set(config);
@@ -33,79 +31,18 @@ export class App {
   }
 
   private db = inject(DatabaseService);
-  users: any[] = [];
   goals = signal<Goal[]>([]);
-  userError = signal('');
-  userSuccess = signal('');
-  userPending = signal('');
   goalError = signal('');
   goalSuccess = signal('');
   goalPending = signal('');
 
   async ngOnInit() {
-    const [{ data: users }, { data: goals, error: goalsError }] =
-      await Promise.all([this.db.getUsers(), this.db.getGoals()]);
+    const { data: goals, error: goalsError } = await this.db.getGoals();
 
-    this.users = users ?? [];
     if (goalsError) {
       this.goalError.set('Could not load goals.');
     } else {
       this.goals.set((goals ?? []) as Goal[]);
-    }
-  }
-
-  async addUser(value: string): Promise<void> {
-    this.userError.set('');
-    this.userSuccess.set('');
-    this.userPending.set('Checking for an existing user...');
-
-    try {
-      const normalizedValue = value.trim().toLowerCase();
-      const { data, error } = await this.db.getUsers();
-
-      if (error) {
-        throw error;
-      }
-
-      const exists = (data ?? []).some(
-        user => {
-          const username = user.username ?? user.User;
-          return typeof username === 'string' &&
-            username.trim().toLowerCase() === normalizedValue;
-        }
-      );
-
-      if (exists) {
-        this.userError.set(`User "${value.trim()}" already exists.`);
-        return;
-      }
-
-      this.userPending.set('Inserting user into Supabase...');
-      const { data: createdUser, error: createError } = await this.db.createUser({
-        username: value.trim(),
-      });
-
-      if (createError) {
-        throw createError;
-      }
-
-      if (!createdUser) {
-        throw new Error('The database did not return the created user.');
-      }
-
-      this.users.push(createdUser);
-      this.addedUser.set({
-        id: String(createdUser.id),
-        username: String(createdUser.username ?? createdUser.User ?? value.trim()),
-      });
-      this.userSuccess.set(
-        `Added user "${createdUser.username ?? createdUser.User ?? value.trim()}".`
-      );
-    } catch (error) {
-      console.error('Unable to create user:', error);
-      this.userError.set(this.describeError(error));
-    } finally {
-      this.userPending.set('');
     }
   }
 

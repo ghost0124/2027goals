@@ -46,26 +46,4 @@ describe('InputConfiguration', () => {
     expect(component.sourceUserIds()).toEqual(['42']);
   });
 
-  it('adds a newly inserted database user to the selector', async () => {
-    getUsers.mockResolvedValue({
-      data: [{ id: 42, username: 'Ada' }],
-      error: null,
-    });
-
-    fixture = TestBed.createComponent(InputConfigurationComponent);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
-    await fixture.whenStable();
-
-    fixture.componentRef.setInput('addedUser', {
-      id: '43',
-      username: 'Bea',
-    });
-    fixture.detectChanges();
-
-    expect(component.users()).toEqual([
-      { id: '42', username: 'Ada' },
-      { id: '43', username: 'Bea' },
-    ]);
-  });
 });
